@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashu Shetty — Automotive Software Test Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ────────────────────────────────────────────────── */
+:root {
+  --bg0:       #080C14;
+  --bg1:       #0D1321;
+  --bg2:       #111827;
+  --card:      #0F1929;
+  --card2:     #162035;
+  --border:    #1E2D44;
+  --cyan:      #00D4FF;
+  --cyanD:     #0099BB;
+  --purple:    #6C63FF;
+  --green:     #00E5A0;
+  --orange:    #FF8C42;
+  --red:       #FF4D6D;
+  --white:     #F0F4FF;
+  --gray:      #8899AA;
+  --grayD:     #3A4A5A;
+  --font-hud:  'Orbitron', monospace;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── RESET ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg0);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg0); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+/* ── NAV ───────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  height: 64px;
+  background: rgba(8,12,20,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-hud);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--cyan); }
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 6px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: background .2s, color .2s;
+}
+.nav-cta:hover { background: var(--cyan); color: var(--bg0); }
+
+/* ── HERO ──────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px clamp(1.5rem,5vw,5rem) 60px;
+  position: relative; overflow: hidden;
+}
+
+/* grid overlay */
+#hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events:none;
+}
+/* glow blobs */
+.hero-glow1 {
+  position:absolute; top:-10%; left:-10%; width:60vw; height:60vw; border-radius:50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2 {
+  position:absolute; bottom:-15%; right:-8%; width:50vw; height:50vw; border-radius:50%;
+  background: radial-gradient(circle, rgba(108,99,255,0.07) 0%, transparent 65%);
+  pointer-events:none;
+}
+
+.hero-inner { position:relative; max-width:780px; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family: var(--font-mono); font-size:11px;
+  color: var(--cyan); border: 1px solid rgba(0,212,255,0.3);
+  padding: 6px 14px; border-radius: 4px;
+  background: rgba(0,212,255,0.06);
+  margin-bottom: 2rem; letter-spacing: 0.05em;
+}
+.hero-badge::before {
+  content:''; display:inline-block; width:7px; height:7px;
+  background:var(--cyan); border-radius:50%;
+  animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+.hero-name {
+  font-family: var(--font-hud);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+.hero-name .hl { color: var(--cyan); }
+
+.hero-role {
+  font-family: var(--font-hud);
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-weight: 400;
+  color: var(--gray);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+/* terminal typewriter */
+.terminal {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  max-width: 640px;
+  box-shadow: 0 0 40px rgba(0,212,255,0.05);
+}
+.terminal-bar {
+  display:flex; align-items:center; gap:7px;
+  padding: 10px 16px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.dot { width:11px;height:11px;border-radius:50%; }
+.dot.r{background:#FF5F57;} .dot.y{background:#FEBC2E;} .dot.g{background:#28C840;}
+.terminal-title { font-family:var(--font-mono); font-size:11px; color:var(--gray); margin-left:auto; }
+.terminal-body { padding:16px 20px; font-family:var(--font-mono); font-size:12.5px; line-height:1.8; }
+.t-line { display:flex; gap:10px; }
+.t-prompt { color: var(--cyan); flex-shrink:0; }
+.t-text { color: var(--white); }
+.t-green { color: var(--green); }
+.t-orange { color: var(--orange); }
+.t-gray { color: var(--gray); }
+.t-purple { color: var(--purple); }
+.cursor {
+  display:inline-block; width:8px; height:14px;
+  background:var(--cyan); vertical-align:middle;
+  animation: cursor-blink 1s step-start infinite;
+}
+@keyframes cursor-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:12px; font-weight:500;
+  color:var(--bg0); background:var(--cyan);
+  padding:12px 28px; border-radius:6px; text-decoration:none;
+  letter-spacing:0.05em; transition:all .2s;
+  border: none; cursor:pointer;
+}
+.btn-primary:hover { background:#33DDFF; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,212,255,0.25); }
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:12px; font-weight:500;
+  color:var(--cyan); background:transparent;
+  padding:12px 28px; border-radius:6px; text-decoration:none;
+  letter-spacing:0.05em; border:1px solid rgba(0,212,255,0.4);
+  transition:all .2s;
+}
+.btn-secondary:hover { background:rgba(0,212,255,0.08); transform:translateY(-2px); }
+
+/* ── SECTIONS ──────────────────────────────────────────────── */
+section { padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,5rem); max-width:1200px; margin:0 auto; }
+.section-label {
+  font-family:var(--font-mono); font-size:11px; font-weight:500;
+  color:var(--cyan); letter-spacing:0.18em; text-transform:uppercase;
+  margin-bottom:0.6rem; display:flex; align-items:center; gap:10px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--border); max-width:120px; }
+.section-title {
+  font-family:var(--font-hud); font-size:clamp(1.6rem,3.5vw,2.4rem);
+  font-weight:700; letter-spacing:0.04em; margin-bottom:0.5rem;
+}
+.section-sub { color:var(--gray); font-size:15px; margin-bottom:3rem; max-width:560px; }
+
+/* ── ABOUT ─────────────────────────────────────────────────── */
+#about .about-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start;
+}
+.about-text p { color:var(--gray); line-height:1.8; margin-bottom:1.2rem; }
+.about-text p strong { color:var(--white); }
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:1.5rem; }
+.info-item {
+  background:var(--card); border:1px solid var(--border); border-radius:8px;
+  padding:12px 16px;
+}
+.info-label { font-family:var(--font-mono); font-size:10px; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:3px; }
+.info-val { font-size:13px; font-weight:500; color:var(--white); }
+.info-val a { color:var(--cyan); text-decoration:none; }
+
+/* stat cards */
+.stat-row { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.stat-card {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:20px; text-align:center; position:relative; overflow:hidden;
+}
+.stat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--cyan), var(--purple));
+}
+.stat-num {
+  font-family:var(--font-hud); font-size:2rem; font-weight:700;
+  color:var(--cyan); line-height:1;
+}
+.stat-lbl { font-size:12px; color:var(--gray); margin-top:4px; }
+
+/* ── MODULES ───────────────────────────────────────────────── */
+#modules .module-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.module-card {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:22px; border-left:3px solid var(--cyan); transition:all .25s;
+  cursor:default;
+}
+.module-card:hover { border-color:var(--cyan); background:var(--card2); transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,212,255,0.08); }
+.module-card.purple-l { border-left-color:var(--purple); }
+.module-card.green-l  { border-left-color:var(--green); }
+.module-card.orange-l { border-left-color:var(--orange); }
+.module-card.red-l    { border-left-color:var(--red); }
+.module-icon { font-size:1.8rem; margin-bottom:10px; }
+.module-name { font-family:var(--font-hud); font-size:13px; font-weight:600; margin-bottom:6px; letter-spacing:0.05em; }
+.module-desc { font-size:12.5px; color:var(--gray); line-height:1.7; }
+.module-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:12px; }
+.module-tags span {
+  font-family:var(--font-mono); font-size:9.5px; padding:2px 8px; border-radius:3px;
+  background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.2); color:var(--cyan);
+}
+
+/* ── PROJECTS ──────────────────────────────────────────────── */
+#projects .project-list { display:flex; flex-direction:column; gap:20px; }
+.project-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:28px 32px; display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:start;
+  transition:all .25s; position:relative; overflow:hidden;
+}
+.project-card::after {
+  content:''; position:absolute; top:0; left:0; bottom:0; width:3px;
+  background:linear-gradient(180deg, var(--cyan), var(--purple));
+  border-radius:0 0 0 0;
+}
+.project-card:hover { background:var(--card2); transform:translateX(4px); box-shadow:0 0 40px rgba(0,212,255,0.06); }
+.proj-badge {
+  font-family:var(--font-mono); font-size:9.5px; font-weight:500;
+  padding:4px 10px; border-radius:3px; display:inline-block; margin-bottom:10px;
+}
+.badge-ai   { background:rgba(108,99,255,0.15); border:1px solid rgba(108,99,255,0.35); color:var(--purple); }
+.badge-tool { background:rgba(0,212,255,0.1);   border:1px solid rgba(0,212,255,0.3);   color:var(--cyan); }
+.badge-auto { background:rgba(0,229,160,0.1);   border:1px solid rgba(0,229,160,0.3);   color:var(--green); }
+.proj-name {
+  font-family:var(--font-hud); font-size:1.1rem; font-weight:700;
+  letter-spacing:0.04em; margin-bottom:8px; color:var(--white);
+}
+.proj-desc { color:var(--gray); font-size:14px; line-height:1.75; margin-bottom:14px; max-width:680px; }
+.proj-tech { display:flex; flex-wrap:wrap; gap:6px; }
+.proj-tech span {
+  font-family:var(--font-mono); font-size:10px; padding:3px 10px; border-radius:4px;
+  background:var(--bg2); border:1px solid var(--border); color:var(--gray);
+}
+.proj-meta { text-align:right; }
+.proj-year { font-family:var(--font-mono); font-size:11px; color:var(--grayD); margin-bottom:6px; }
+.proj-status {
+  font-family:var(--font-mono); font-size:10px; padding:4px 10px; border-radius:3px;
+  background:rgba(0,229,160,0.1); border:1px solid rgba(0,229,160,0.3); color:var(--green);
+  white-space:nowrap;
+}
+
+/* ── SKILLS ────────────────────────────────────────────────── */
+#skills .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+.skill-group-title {
+  font-family:var(--font-mono); font-size:11px; color:var(--cyan);
+  letter-spacing:0.12em; text-transform:uppercase; margin-bottom:1.2rem;
+  padding-bottom:8px; border-bottom:1px solid var(--border);
+}
+.skill-row { display:flex; flex-direction:column; gap:14px; }
+.skill-item {}
+.skill-header { display:flex; justify-content:space-between; margin-bottom:6px; }
+.skill-name { font-size:13px; font-weight:500; color:var(--white); }
+.skill-pct { font-family:var(--font-mono); font-size:11px; color:var(--cyan); }
+.skill-bar { height:4px; background:var(--border); border-radius:2px; overflow:hidden; }
+.skill-fill {
+  height:100%; border-radius:2px;
+  background:linear-gradient(90deg, var(--cyan), var(--purple));
+  transition:width 1.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* tools bubbles */
+.tools-cloud { display:flex; flex-wrap:wrap; gap:9px; margin-top:0.5rem; }
+.tool-bubble {
+  font-family:var(--font-mono); font-size:11.5px; padding:6px 14px; border-radius:20px;
+  background:var(--card); border:1px solid var(--border); color:var(--gray);
+  transition:all .2s; cursor:default;
+}
+.tool-bubble:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,212,255,0.05); }
+
+/* ── EXPERIENCE ────────────────────────────────────────────── */
+#experience .timeline { position:relative; padding-left:28px; }
+.timeline::before {
+  content:''; position:absolute; left:5px; top:8px; bottom:8px; width:1px;
+  background:linear-gradient(180deg, var(--cyan), transparent);
+}
+.tl-item { position:relative; margin-bottom:2.5rem; }
+.tl-dot {
+  position:absolute; left:-26px; top:6px;
+  width:12px; height:12px; border-radius:50%;
+  background:var(--cyan); border:2px solid var(--bg0);
+  box-shadow:0 0 10px rgba(0,212,255,0.5);
+}
+.tl-role { font-family:var(--font-hud); font-size:14px; font-weight:600; letter-spacing:0.04em; margin-bottom:2px; }
+.tl-company { font-family:var(--font-mono); font-size:11px; color:var(--cyan); letter-spacing:0.08em; }
+.tl-period { font-family:var(--font-mono); font-size:10px; color:var(--grayD); margin-bottom:12px; margin-top:2px; }
+.tl-points { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.tl-points li {
+  color:var(--gray); font-size:13.5px; line-height:1.65;
+  padding-left:16px; position:relative;
+}
+.tl-points li::before { content:'▸'; position:absolute; left:0; color:var(--cyan); font-size:10px; top:3px; }
+
+/* ── CONTACT ───────────────────────────────────────────────── */
+#contact { text-align:center; }
+.contact-card {
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:clamp(2rem,6vw,4rem) clamp(2rem,8vw,6rem); max-width:700px; margin:0 auto;
+  position:relative; overflow:hidden;
+}
+.contact-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+}
+.contact-links { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+.contact-link {
+  display:flex; align-items:center; gap:9px;
+  font-family:var(--font-mono); font-size:12px;
+  color:var(--gray); text-decoration:none;
+  padding:10px 20px; border-radius:7px;
+  border:1px solid var(--border);
+  background:var(--bg1);
+  transition:all .2s;
+}
+.contact-link:hover { color:var(--cyan); border-color:rgba(0,212,255,0.4); background:rgba(0,212,255,0.04); transform:translateY(-2px); }
+.contact-link svg { flex-shrink:0; }
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+footer {
+  border-top:1px solid var(--border);
+  padding:2rem clamp(1.5rem,5vw,5rem);
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+}
+.footer-left { font-family:var(--font-mono); font-size:11px; color:var(--grayD); }
+.footer-right { font-family:var(--font-mono); font-size:11px; color:var(--grayD); }
+
+/* ── ANIMATIONS ────────────────────────────────────────────── */
+.fade-up { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+.fade-up.visible { opacity:1; transform:translateY(0); }
+.fade-up-d1 { transition-delay:.1s; }
+.fade-up-d2 { transition-delay:.2s; }
+.fade-up-d3 { transition-delay:.3s; }
+.fade-up-d4 { transition-delay:.4s; }
+.fade-up-d5 { transition-delay:.5s; }
+.fade-up-d6 { transition-delay:.6s; }
+
+/* ── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width:900px) {
+  #about .about-grid { grid-template-columns:1fr; }
+  #modules .module-grid { grid-template-columns:repeat(2,1fr); }
+  #skills .skills-grid { grid-template-columns:1fr; }
+  .project-card { grid-template-columns:1fr; }
+  .proj-meta { text-align:left; }
+}
+@media (max-width:600px) {
+  nav { padding:0 1.2rem; }
+  .nav-links { display:none; }
+  #modules .module-grid { grid-template-columns:1fr; }
+  .stat-row { grid-template-columns:1fr 1fr; }
+}
+
+/* ── PRINT / PDF hint ──────────────────────────────────────── */
+@media print {
+  nav, .hero-glow1, .hero-glow2 { display:none; }
+  body { background:#fff; color:#000; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-logo">YS<span>._</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#modules">Domain</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:yashushetty114@gmail.com" class="nav-cta">Get in touch →</a>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<div id="hero">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">AUTOMOTIVE SOFTWARE TEST ENGINEER</div>
+    <h1 class="hero-name">Yashu<br><span class="hl">Shetty</span></h1>
+    <p class="hero-role">Infotainment · ADAS · EV · Comfort · Audio Systems</p>
+
+    <!-- Terminal -->
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="terminal-title">adb_logcat_tool.py — TestAgent AI</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="t-line"><span class="t-prompt">$</span><span class="t-text"> python adb_logcat_tool.py --level DEBUG</span></div>
+        <div class="t-line"><span class="t-prompt"> </span><span class="t-green">✓ Connected to device · Capturing logs...</span></div>
+        <div class="t-line"><span class="t-prompt"> </span><span class="t-gray">[KERNEL ] boot_cpufreq: initialized at 1800MHz</span></div>
+        <div class="t-line"><span class="t-prompt"> </span><span class="t-orange">[MICOM  ] HVAC mode → SYNC · status: OK</span></div>
+        <div class="t-line"><span class="t-prompt"> </span><span class="t-purple">[TESTAGENT] CCB-2341 verified · 0 duplicates found</span></div>
+        <div class="t-line"><span class="t-prompt"> </span><span class="t-green">✓ TC-7890 PASS · TC-7891 PASS · TC-7902 ⚠ OPEN</span></div>
+        <div class="t-line"><span class="t-prompt">$</span><span class="t-text"> <span class="cursor"></span></span></div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Contact Me</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2 class="section-title">Who I Am</h2>
+  <p class="section-sub">Automotive software test engineer specialising in infotainment, ADAS, and EV systems.</p>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a <strong>BE Computer Science</strong> engineer working in the <strong>automotive infotainment testing domain</strong>, with hands-on experience validating safety-critical systems in connected vehicles.</p>
+      <p>My work spans multiple vehicle subsystems — from <strong>Comfort and HVAC control</strong> to <strong>ADAS safety features</strong> and <strong>Electric Vehicle energy management</strong> — ensuring they meet strict functional and regulatory requirements before hitting the road.</p>
+      <p>Beyond testing, I build <strong>internal developer tools</strong>: a custom ADB logcat capture tool that replaced hours of manual log analysis with automated debug capture, and an AI-powered <strong>TestAgent</strong> that automates ticket verification, duplicate detection, and test case generation.</p>
+
+      <div class="info-grid">
+        <div class="info-item"><div class="info-label">Education</div><div class="info-val">BE — Computer Science &amp; Engineering</div></div>
+        <div class="info-item"><div class="info-label">Domain</div><div class="info-val">Automotive Infotainment Testing</div></div>
+        <div class="info-item"><div class="info-label">Email</div><div class="info-val"><a href="mailto:yashushetty114@gmail.com">yashushetty114@gmail.com</a></div></div>
+        <div class="info-item"><div class="info-label">Phone</div><div class="info-val"><a href="tel:+918217411089">+91 82174 11089</a></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="stat-row">
+        <div class="stat-card fade-up fade-up-d1">
+          <div class="stat-num">6+</div>
+          <div class="stat-lbl">Vehicle Modules Tested</div>
+        </div>
+        <div class="stat-card fade-up fade-up-d2">
+          <div class="stat-num">2</div>
+          <div class="stat-lbl">Tools Built from Scratch</div>
+        </div>
+        <div class="stat-card fade-up fade-up-d3">
+          <div class="stat-num">AI</div>
+          <div class="stat-lbl">Powered Test Agent</div>
+        </div>
+        <div class="stat-card fade-up fade-up-d4">
+          <div class="stat-num">0</div>
+          <div class="stat-lbl">Data Leaks · On-Premise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MODULES ──────────────────────────────────────────────── -->
+<section id="modules" style="background:var(--bg1); max-width:100%; padding-left:0; padding-right:0;">
+<div style="max-width:1200px; margin:0 auto; padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,5rem);">
+  <div class="section-label">Domain Coverage</div>
+  <h2 class="section-title">Modules I Test</h2>
+  <p class="section-sub">Six critical vehicle subsystems — functional, regression, and integration testing across the full infotainment stack.</p>
+
+  <div class="module-grid">
+    <div class="module-card fade-up">
+      <div class="module-icon">🌡️</div>
+      <div class="module-name">Comfort Module</div>
+      <div class="module-desc">HVAC system validation including Driver Only, Sync, and Dual mode transitions. Seat heating, ventilation, and climate control functional testing.</div>
+      <div class="module-tags"><span>HVAC</span><span>CAN Bus</span><span>Mode Transition</span><span>CCB Tickets</span></div>
+    </div>
+
+    <div class="module-card purple-l fade-up fade-up-d1">
+      <div class="module-icon">⚡</div>
+      <div class="module-name">Energy Consumption</div>
+      <div class="module-desc">Power usage analysis across vehicle states. Battery drain measurement, standby consumption, and energy budget verification against OEM requirements.</div>
+      <div class="module-tags"><span>Power Analysis</span><span>OEM Specs</span><span>Data Logging</span></div>
+    </div>
+
+    <div class="module-card green-l fade-up fade-up-d2">
+      <div class="module-icon">🔋</div>
+      <div class="module-name">Electric Vehicle (EV)</div>
+      <div class="module-desc">EV-specific feature testing: charging state display, range estimation, regenerative braking feedback, and high-voltage safety system interactions.</div>
+      <div class="module-tags"><span>EV Features</span><span>Charging</span><span>BMS Interface</span><span>HV Safety</span></div>
+    </div>
+
+    <div class="module-card orange-l fade-up fade-up-d3">
+      <div class="module-icon">🔊</div>
+      <div class="module-name">Audio System</div>
+      <div class="module-desc">Head unit audio validation: source switching (FM/DAB/BT/USB), volume management, mute logic, equalizer settings persistence, and audio codec testing.</div>
+      <div class="module-tags"><span>HMI</span><span>Bluetooth</span><span>Codec</span><span>Source Switch</span></div>
+    </div>
+
+    <div class="module-card red-l fade-up fade-up-d4">
+      <div class="module-icon">🚗</div>
+      <div class="module-name">ADAS</div>
+      <div class="module-desc">Advanced Driver Assistance Systems feature validation: HMI display logic, sensor warning integration, speed sign recognition display, and driver alert system testing.</div>
+      <div class="module-tags"><span>Lane Assist</span><span>Sensor HMI</span><span>Safety Alerts</span><span>ISO 26262</span></div>
+    </div>
+
+    <div class="module-card fade-up fade-up-d5">
+      <div class="module-icon">📱</div>
+      <div class="module-name">Infotainment Core</div>
+      <div class="module-desc">Head unit system testing: boot time, connectivity (CarPlay/Android Auto), navigation, OTA updates, and inter-module communication via CAN/Ethernet.</div>
+      <div class="module-tags"><span>CarPlay</span><span>Android Auto</span><span>OTA</span><span>Ethernet</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ── PROJECTS ─────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">What I Built</h2>
+  <p class="section-sub">Internal tools and AI systems built to solve real problems in the automotive testing workflow.</p>
+
+  <div class="project-list">
+
+    <!-- Project 1 -->
+    <div class="project-card fade-up">
+      <div>
+        <div><span class="proj-badge badge-tool">DEVELOPER TOOL</span></div>
+        <div class="proj-name">ADB Logcat Capture Tool</div>
+        <div class="proj-desc">
+          A Python-based diagnostic log capture and analysis tool built for automotive infotainment testing. Connects to Android-based head units via ADB and captures multi-level logs simultaneously — including DEBUG, INFO, WARN, ERROR, kernel-level messages, MICOM communication logs, and full bug reports. Replaced manual log collection with an automated pipeline that tags, filters, and exports logs for defect analysis. Reduced log analysis time significantly across the team.
+        </div>
+        <div class="proj-tech">
+          <span>Python</span><span>ADB</span><span>Android Debug Bridge</span>
+          <span>Kernel Logs</span><span>MICOM Logs</span><span>Bug Report</span>
+          <span>Log Filtering</span><span>CLI Tool</span>
+        </div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-year">2024</div>
+        <div class="proj-status">● Active</div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card fade-up fade-up-d1">
+      <div>
+        <div><span class="proj-badge badge-ai">AI · ON-PREMISE</span></div>
+        <div class="proj-name">TestAgent AI — Automotive Testing Assistant</div>
+        <div class="proj-desc">
+          A fully on-premise AI agent built with FastAPI, ChromaDB, SentenceTransformers, and Ollama (local LLM). Designed to handle confidential testing artefacts without any data leaving the company network. Core capabilities: automated Jira/CCB ticket verification, duplicate issue detection across test cycles, test case generation from requirements documents, CCB change analysis, and traceability matrix generation. Accepts any file format — PDF, Excel, DOCX, CSV, XML, TXT, and Codebeamer exports. Deployed with a Next.js web UI for team use.
+        </div>
+        <div class="proj-tech">
+          <span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>Ollama</span>
+          <span>LLM (llama3)</span><span>RAG</span><span>Next.js</span><span>TypeScript</span>
+          <span>SentenceTransformers</span><span>Jira API</span><span>Codebeamer</span>
+        </div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-year">2025</div>
+        <div class="proj-status">● Active</div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card fade-up fade-up-d2">
+      <div>
+        <div><span class="proj-badge badge-auto">AUTOMATION</span></div>
+        <div class="proj-name">Automation Scripting — Presso Workstation &amp; Replay Kit</div>
+        <div class="proj-desc">
+          Python-based automation scripts developed for two frameworks: the <strong>Presso Workstation</strong> test execution platform and the <strong>Replay Kit</strong> automotive signal replay framework. Scripts automate regression test execution, signal injection, and result validation — replacing manual test runs with repeatable, scheduled automation. Integrated with the team's CI pipeline to trigger tests on build events and report pass/fail status directly to Jira.
+        </div>
+        <div class="proj-tech">
+          <span>Python</span><span>Presso Workstation</span><span>Replay Kit</span>
+          <span>Test Automation</span><span>Signal Injection</span><span>CI Integration</span>
+          <span>Regression Suite</span><span>Jira Reporting</span>
+        </div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-year">2024–25</div>
+        <div class="proj-status">● Active</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SKILLS ───────────────────────────────────────────────── -->
+<section id="skills" style="background:var(--bg1); max-width:100%; padding-left:0; padding-right:0;">
+<div style="max-width:1200px; margin:0 auto; padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,5rem);">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">Technical Expertise</h2>
+  <p class="section-sub">Testing methodologies, programming languages, tools, and automotive protocols.</p>
+
+  <div class="skills-grid">
+    <div>
+      <div class="skill-group-title">Core Testing Skills</div>
+      <div class="skill-row" id="skills-left">
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Functional Testing</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="92" style="width:0%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Test Case Design</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="90" style="width:0%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Regression Testing</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="88" style="width:0%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Bug Reporting &amp; Triage</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="90" style="width:0%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Python Scripting</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="82" style="width:0%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">ADB / Android Debug</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-w="85" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-title">Tools &amp; Platforms</div>
+      <div class="tools-cloud">
+        <span class="tool-bubble">Jira</span>
+        <span class="tool-bubble">Codebeamer</span>
+        <span class="tool-bubble">CCB Tickets</span>
+        <span class="tool-bubble">ADB</span>
+        <span class="tool-bubble">Presso Workstation</span>
+        <span class="tool-bubble">Replay Kit</span>
+        <span class="tool-bubble">FastAPI</span>
+        <span class="tool-bubble">ChromaDB</span>
+        <span class="tool-bubble">Ollama</span>
+        <span class="tool-bubble">Next.js</span>
+        <span class="tool-bubble">Python</span>
+        <span class="tool-bubble">Git</span>
+        <span class="tool-bubble">Logcat</span>
+        <span class="tool-bubble">CAN Bus</span>
+        <span class="tool-bubble">MICOM</span>
+        <span class="tool-bubble">ISO 26262</span>
+        <span class="tool-bubble">ASPICE</span>
+        <span class="tool-bubble">RAG / LLM</span>
+        <span class="tool-bubble">ADAS Testing</span>
+        <span class="tool-bubble">EV Systems</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ── EXPERIENCE ───────────────────────────────────────────── -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Work History</h2>
+  <p class="section-sub">Automotive infotainment testing with a focus on quality, automation, and tooling.</p>
+
+  <div class="timeline fade-up">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-role">Automotive Software Test Engineer</div>
+      <div class="tl-company">AUTOMOTIVE INFOTAINMENT TESTING — PROJECT</div>
+      <div class="tl-period">2024 — Present</div>
+      <ul class="tl-points">
+        <li>Performed functional, regression, and integration testing across 6 vehicle modules: Comfort (HVAC), Energy Consumption, EV, Audio, ADAS, and Infotainment core.</li>
+        <li>Built and maintained the ADB Logcat Capture Tool in Python — automated collection of DEBUG, MICOM, Kernel, and Bug Report logs from Android head units.</li>
+        <li>Developed TestAgent AI: an on-premise AI system for automated CCB ticket verification, duplicate issue detection, and test case generation from requirement documents.</li>
+        <li>Wrote Python automation scripts for the Presso Workstation and Replay Kit frameworks, enabling automated regression execution and CI-triggered test runs.</li>
+        <li>Created and maintained test cases in Codebeamer; tracked defects and change requests in Jira with full traceability to CCB tickets.</li>
+        <li>Participated in CCB review meetings, analysing change impact on existing test coverage and identifying gaps in the traceability matrix.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--purple); box-shadow:0 0 10px rgba(108,99,255,0.5);"></div>
+      <div class="tl-role">BE — Computer Science &amp; Engineering</div>
+      <div class="tl-company">EDUCATION</div>
+      <div class="tl-period">Graduated</div>
+      <ul class="tl-points">
+        <li>Bachelor of Engineering in Computer Science &amp; Engineering.</li>
+        <li>Strong foundation in software development, algorithms, operating systems, and networking — directly applied to automotive embedded systems testing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ──────────────────────────────────────────────── -->
+<section id="contact" style="background:var(--bg1); max-width:100%; padding-left:0; padding-right:0;">
+<div style="max-width:1200px; margin:0 auto; padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,5rem); text-align:center;">
+  <div class="section-label" style="justify-content:center;">Contact</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="section-sub" style="margin:0 auto 2.5rem;">Open to opportunities in automotive software testing, embedded QA, and test automation roles.</p>
+
+  <div class="contact-card fade-up">
+    <div style="font-family:var(--font-hud); font-size:1.5rem; font-weight:700; margin-bottom:0.5rem;">Let's Connect</div>
+    <p style="color:var(--gray); font-size:14px; max-width:460px; margin:0 auto;">I am actively looking for roles in automotive testing, QA engineering, and embedded systems validation. Feel free to reach out directly.</p>
+
+    <div class="contact-links">
+      <a href="mailto:yashushetty114@gmail.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        yashushetty114@gmail.com
+      </a>
+      <a href="tel:+918217411089" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 82174 11089
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="https://naukri.com" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></svg>
+        Naukri Profile
+      </a>
+    </div>
+
+    <div style="margin-top:2rem; padding:1rem; background:var(--bg2); border-radius:8px; font-family:var(--font-mono); font-size:11px; color:var(--gray); border:1px solid var(--border);">
+      <span style="color:var(--cyan);">Available for:</span> Full-time · Contract · Automotive OEM / Tier-1 Supplier · Infotainment QA · Test Automation Engineer
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-left">© 2025 Yashu Shetty · Automotive Test Engineer</div>
+  <div class="footer-right">Built with precision · yashushetty114@gmail.com</div>
+</footer>
+
+<!-- ── SCRIPTS ──────────────────────────────────────────────── -->
+<script>
+// Intersection Observer — fade-up on scroll
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate skill bars when they enter viewport
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up, section').forEach(el => obs.observe(el));
+
+// Also animate skill bars directly
+const skillObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 200);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('#skills').forEach(el => skillObs.observe(el));
+
+// Typewriter effect for terminal — add more log lines
+const terminal = document.getElementById('terminal-body');
+const extraLines = [
+  { prompt:'$', text:' adb shell getprop ro.build.version.release', color:'t-text' },
+  { prompt:' ', text:'[DEBUG ] Battery: 87% · Temp: 32°C · Mode: DRIVING', color:'t-orange' },
+  { prompt:' ', text:'[AUDIO ] Source: FM → BT · Volume: 18 · Codec: AAC', color:'t-purple' },
+  { prompt:' ', text:'[ADAS  ] LKA active · Speed sign: 60km/h detected', color:'t-green' },
+];
+let lineIdx = 0;
+function addLine() {
+  if (lineIdx >= extraLines.length) return;
+  const l = extraLines[lineIdx++];
+  const div = document.createElement('div');
+  div.className = 't-line';
+  div.innerHTML = `<span class="t-prompt">${l.prompt}</span><span class="${l.color}">${l.text}</span>`;
+  div.style.opacity = '0';
+  div.style.transition = 'opacity 0.4s';
+  // insert before last line (the cursor line)
+  terminal.insertBefore(div, terminal.lastElementChild);
+  setTimeout(() => div.style.opacity = '1', 10);
+  setTimeout(addLine, 1800);
+}
+setTimeout(addLine, 2500);
+
+// Smooth active nav highlight
+const sections = document.querySelectorAll('section[id], #hero');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + e.target.id ? 'var(--cyan)' : '';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
